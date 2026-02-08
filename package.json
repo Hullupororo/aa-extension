@@ -1,0 +1,11 @@
+{
+  "name": "aa-extension-monorepo",
+  "private": true,
+  "workspaces": ["backend", "extension"],
+  "scripts": {
+    "dev:backend": "npm run dev -w backend",
+    "dev:extension": "npm run dev -w extension",
+    "build:backend": "npm run build -w backend",
+    "build:extension": "npm run build -w extension"
+  }
+}
