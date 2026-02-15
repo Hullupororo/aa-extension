@@ -30,17 +30,23 @@ export async function generateCoverLetter(params: {
   resume: string;
   vacancy: VacancyInfo;
 }): Promise<GenerateLetterResponse> {
-  const response = await fetch(`${BACKEND_URL}/letter/generate`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(params),
+  // Use background script to bypass CORS/Private Network Access restrictions
+  return new Promise((resolve, reject) => {
+    chrome.runtime.sendMessage(
+      { type: 'GENERATE_LETTER', payload: { vacancy: params.vacancy } },
+      (response) => {
+        if (chrome.runtime.lastError) {
+          reject(new Error(chrome.runtime.lastError.message));
+          return;
+        }
+        if (response?.error) {
+          reject(new Error(response.error));
+          return;
+        }
+        resolve(response);
+      }
+    );
   });
-
-  if (!response.ok) {
-    throw new Error('Failed to generate cover letter');
-  }
-
-  return response.json();
 }
 
 export async function generateTestAnswers(params: {
@@ -48,15 +54,44 @@ export async function generateTestAnswers(params: {
   vacancy: VacancyInfo;
   questions: TestQuestion[];
 }): Promise<GenerateTestAnswersResponse> {
-  const response = await fetch(`${BACKEND_URL}/test/generate`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(params),
+  // Use background script to bypass CORS/Private Network Access restrictions
+  return new Promise((resolve, reject) => {
+    chrome.runtime.sendMessage(
+      { type: 'GENERATE_TEST_ANSWERS', payload: { vacancy: params.vacancy, questions: params.questions } },
+      (response) => {
+        if (chrome.runtime.lastError) {
+          reject(new Error(chrome.runtime.lastError.message));
+          return;
+        }
+        if (response?.error) {
+          reject(new Error(response.error));
+          return;
+        }
+        resolve(response);
+      }
+    );
   });
+}
 
-  if (!response.ok) {
-    throw new Error('Failed to generate test answers');
-  }
-
-  return response.json();
+export async function generateChatAnswer(params: {
+  question: string;
+  context?: string;
+}): Promise<{ answer: string }> {
+  // Use background script to bypass CORS/Private Network Access restrictions
+  return new Promise((resolve, reject) => {
+    chrome.runtime.sendMessage(
+      { type: 'GENERATE_CHAT_ANSWER', payload: params },
+      (response) => {
+        if (chrome.runtime.lastError) {
+          reject(new Error(chrome.runtime.lastError.message));
+          return;
+        }
+        if (response?.error) {
+          reject(new Error(response.error));
+          return;
+        }
+        resolve(response);
+      }
+    );
+  });
 }

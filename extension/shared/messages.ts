@@ -12,6 +12,7 @@ export type MessageType =
   | 'GET_RESUME'
   | 'GENERATE_LETTER'
   | 'GENERATE_TEST_ANSWERS'
+  | 'GENERATE_CHAT_ANSWER'
   | 'INCREMENT_STATS';
 
 export interface StartAutomationMessage {
@@ -58,6 +59,11 @@ export interface GenerateTestAnswersMessage {
   payload: { vacancy: VacancyInfo; questions: TestQuestion[] };
 }
 
+export interface GenerateChatAnswerMessage {
+  type: 'GENERATE_CHAT_ANSWER';
+  payload: { question: string; context?: string };
+}
+
 export interface IncrementStatsMessage {
   type: 'INCREMENT_STATS';
   payload: { applied?: boolean; skipped?: boolean };
@@ -80,4 +86,5 @@ export type ExtensionMessage =
   | GetResumeMessage
   | GenerateLetterMessage
   | GenerateTestAnswersMessage
+  | GenerateChatAnswerMessage
   | IncrementStatsMessage;

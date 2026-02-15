@@ -5,27 +5,29 @@ export const HH_SELECTORS = {
   vacancyDescription: '[data-qa="vacancy-serp__vacancy_snippet_requirement"]',
 
   applyButton: '[data-qa="vacancy-response-link-top"]',
-  applyButtonInCard: '[data-qa="vacancy-serp__vacancy_response-link"]',
+  applyButtonInCard: '[data-qa="vacancy-serp__vacancy_response"]',
 
   modal: {
-    container: '[data-qa="modal"]',
-    coverLetterToggle: '[data-qa="vacancy-response-letter-toggle"]',
-    coverLetterTextarea: '[data-qa="vacancy-response-letter-text"]',
+    container: '[data-qa="modal-overlay"]',
+    coverLetterToggle: '[data-qa="add-cover-letter"]',
+    coverLetterTextarea: '[data-qa="vacancy-response-popup-form-letter-input"]',
     submitButton: '[data-qa="vacancy-response-submit-popup"]',
-    closeButton: '[data-qa="modal-close"]',
+    closeButton: '[data-qa="response-popup-close"]',
   },
 
   testPage: {
-    container: '[data-qa="vacancy-response-questions"]',
-    question: '[data-qa="vacancy-response-question"]',
-    questionText: '[data-qa="vacancy-response-question-text"]',
-    textInput: '[data-qa="vacancy-response-question-text-input"]',
-    radioOption: '[data-qa="vacancy-response-question-radio"]',
-    checkboxOption: '[data-qa="vacancy-response-question-checkbox"]',
-    selectInput: '[data-qa="vacancy-response-question-select"]',
+    // task-body is the container that holds both question text and input
+    question: '[data-qa="task-body"]',
+    questionText: '[data-qa="task-question"]',
+    textInput: 'textarea',
+    radioOption: 'input[type="radio"]',
+    checkboxOption: 'input[type="checkbox"]',
+    // ARIA checkboxes used on some response pages
+    ariaCheckbox: '[role="checkbox"]',
+    selectInput: 'select',
     coverLetterToggle: '[data-qa="vacancy-response-letter-toggle"]',
-    coverLetterTextarea: '[data-qa="vacancy-response-letter-text"]',
-    submitButton: '[data-qa="vacancy-response-submit"]',
+    coverLetterTextarea: '[data-qa="vacancy-response-popup-form-letter-input"]',
+    submitButton: '[data-qa="vacancy-response-submit-popup"]',
   },
 
   pagination: {

@@ -19,8 +19,8 @@ export function buildTestAnswersUserPrompt(params: {
   const { resume, vacancy, questions } = params;
 
   const questionsText = questions
-    .map((q, i) => {
-      let text = `${i + 1}. [${q.type}] ${q.question}`;
+    .map((q) => {
+      let text = `[id: ${q.id}] [${q.type}] ${q.question}`;
       if (q.options?.length) {
         text += `\n   Варианты: ${q.options.join(', ')}`;
       }
@@ -37,10 +37,12 @@ ${vacancy.description}
 Вопросы теста:
 ${questionsText}
 
-Ответь в JSON формате:
+Ответь в JSON формате (questionId должен соответствовать id вопроса):
 {
   "answers": [
-    { "questionId": "id", "answer": "ответ или массив ответов для checkbox" }
+    { "questionId": "q1", "answer": "текстовый ответ" },
+    { "questionId": "q2", "answer": "выбранный вариант" },
+    { "questionId": "q3", "answer": ["вариант1", "вариант2"] }
   ],
   "coverLetter": "краткое сопроводительное письмо"
 }`;

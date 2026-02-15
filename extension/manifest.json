@@ -19,9 +19,15 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://hh.ru/*", "https://*.hh.ru/*"],
+      "matches": ["https://hh.ru/*"],
       "js": ["content/index.ts"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://chatik.hh.ru/*"],
+      "js": ["content/sites/hh/chat/index.ts"],
+      "run_at": "document_idle",
+      "all_frames": true
     }
   ],
   "icons": {
